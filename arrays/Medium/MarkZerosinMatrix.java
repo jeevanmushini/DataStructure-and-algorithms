@@ -1,0 +1,40 @@
+package arrays.Medium;
+
+public class MarkZerosinMatrix {
+    public static void main(String[] args) {
+        int arr[][]={{1,1,1,1},
+                     {1,0,0,1},
+                     {1,1,0,1},
+                     {1,1,1,1}    
+                    };
+                    setZeros(arr);
+        for(int i=0;i<arr.length;i++){
+            for(int j=0;j<arr[0].length;j++){
+                System.out.print(arr[i][j]+" ");
+            }
+            System.out.println();
+        }
+    }
+    public static void setZeros(int arr[][]){
+        int n=arr.length;
+        int m=arr[0].length;
+        int rows[]=new int[n];
+        int cols[]=new int[m];
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+                if(arr[i][j]==0){
+                    rows[i]=1;
+                    cols[j]=1;
+                }
+            }
+        }
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+                if(rows[i]==1 || cols[j]==1){
+                    arr[i][j]=0;
+                }
+            }
+        }
+        
+    }
+}
